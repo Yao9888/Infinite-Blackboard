@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>仿真黑板（粉笔）</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <div class="app">
+      <header class="topbar">
+        <div class="brand">
+          <div class="brand__dot" aria-hidden="true"></div>
+          <div class="brand__text">
+            <div class="brand__title">仿真黑板</div>
+            <div class="brand__sub">粉笔书写 · 绘画 · 导出 PNG</div>
+          </div>
+        </div>
+
+        <div class="controls" role="group" aria-label="黑板工具栏">
+          <div class="control">
+            <div class="control__label">工具</div>
+            <div class="segmented" role="tablist" aria-label="工具选择">
+              <button id="toolChalk" class="segmented__btn is-active" type="button" role="tab" aria-selected="true">
+                粉笔
+              </button>
+              <button id="toolEraser" class="segmented__btn" type="button" role="tab" aria-selected="false">
+                橡皮
+              </button>
+              <button id="toolHand" class="segmented__btn" type="button" role="tab" aria-selected="false">
+                小手
+              </button>
+            </div>
+          </div>
+
+          <div class="control">
+            <div class="control__label">颜色</div>
+            <div class="palette" id="palette" aria-label="粉笔颜色">
+              <button class="swatch is-active" type="button" data-color="#f7f7f7" aria-label="白色"></button>
+              <button class="swatch" type="button" data-color="#ff4d4f" aria-label="红色"></button>
+              <button class="swatch" type="button" data-color="#ffa940" aria-label="橙色"></button>
+              <button class="swatch" type="button" data-color="#fadb14" aria-label="黄色"></button>
+              <button class="swatch" type="button" data-color="#52c41a" aria-label="绿色"></button>
+              <button class="swatch" type="button" data-color="#13c2c2" aria-label="青色"></button>
+              <button class="swatch" type="button" data-color="#1677ff" aria-label="蓝色"></button>
+              <button class="swatch" type="button" data-color="#722ed1" aria-label="紫色"></button>
+            </div>
+            <div class="colorRow">
+              <input id="colorPicker" class="colorPicker" type="color" value="#f7f7f7" aria-label="自定义颜色" />
+              <span class="hint">可用取色器自定义粉笔颜色</span>
+            </div>
+          </div>
+
+          <div class="control">
+            <div class="control__label">大小</div>
+            <div class="sliderBlock">
+              <div class="sliderRow">
+                <div class="sliderRow__label">粉笔</div>
+                <input id="chalkSize" type="range" min="2" max="40" value="10" />
+                <output id="chalkSizeOut" for="chalkSize">10</output>
+              </div>
+              <div class="sliderRow">
+                <div class="sliderRow__label">橡皮</div>
+                <input id="eraserSize" type="range" min="6" max="90" value="28" />
+                <output id="eraserSizeOut" for="eraserSize">28</output>
+              </div>
+            </div>
+          </div>
+
+          <div class="control">
+            <div class="control__label">操作</div>
+            <div class="btnRow">
+              <button id="undo" class="btn" type="button">撤销</button>
+              <button id="redo" class="btn" type="button">重做</button>
+              <button id="clear" class="btn btn--ghost" type="button">清空</button>
+              <button id="saveSvg" class="btn" type="button">导出 SVG</button>
+              <button id="save" class="btn btn--primary" type="button">导出 PNG</button>
+            </div>
+            <div class="btnRow btnRow--mt">
+              <button id="fullscreen" class="btn btn--ghost" type="button">全屏</button>
+              <button id="zoomOut" class="btn btn--ghost" type="button">缩小</button>
+              <button id="zoomIn" class="btn btn--ghost" type="button">放大</button>
+              <button id="zoomReset" class="btn btn--ghost" type="button">重置视图</button>
+              <button id="saveProject" class="btn btn--ghost" type="button">保存工程</button>
+              <label class="fileBtn btn btn--ghost" for="loadProject">打开工程</label>
+              <input id="loadProject" class="fileInput" type="file" accept="application/json" />
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <main class="stage">
+        <div class="boardFrame" aria-label="黑板">
+          <canvas id="board" class="board" aria-label="黑板画布"></canvas>
+          <div id="cursorPreview" class="cursorPreview" aria-hidden="true"></div>
+          <div class="stageHint" id="stageHint">提示：拖动书写；鼠标滚轮/双指缩放；小手模式或按住空格拖动可平移；橡皮有跟随预览圈。</div>
+        </div>
+      </main>
+    </div>
+
+    <script src="./app.js"></script>
+  </body>
+</html>

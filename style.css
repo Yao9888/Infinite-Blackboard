@@ -1,0 +1,226 @@
+:root{
+  --bg:#0b0f12;
+  --panel:rgba(255,255,255,.06);
+  --panel2:rgba(255,255,255,.09);
+  --text:rgba(255,255,255,.92);
+  --muted:rgba(255,255,255,.68);
+  --ring:rgba(255,255,255,.22);
+  --accent:#3ddc97;
+}
+
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,"PingFang SC","Microsoft YaHei",sans-serif;
+  color:var(--text);
+  background:
+    radial-gradient(1100px 600px at 20% 10%, rgba(61,220,151,.18), transparent 45%),
+    radial-gradient(900px 600px at 80% 0%, rgba(22,119,255,.20), transparent 55%),
+    linear-gradient(180deg, #0a0f12, #06080a 60%, #050608);
+  overscroll-behavior: none;
+}
+
+.app{min-height:100dvh; min-height:100%; display:flex; flex-direction:column}
+
+.topbar{
+  padding:14px 16px 10px;
+  display:flex;
+  align-items:flex-start;
+  justify-content:space-between;
+  gap:14px;
+  border-bottom:1px solid rgba(255,255,255,.10);
+  background: linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.02));
+  backdrop-filter: blur(10px);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.brand{display:flex; gap:10px; align-items:center; padding:6px 10px; border-radius:14px}
+.brand__dot{
+  width:12px;height:12px;border-radius:999px;
+  background: radial-gradient(circle at 30% 30%, #fff, #3ddc97 60%, #1677ff);
+  box-shadow: 0 0 0 4px rgba(255,255,255,.08);
+}
+.brand__title{font-weight:750; letter-spacing:.2px}
+.brand__sub{font-size:12px; color:var(--muted); margin-top:2px}
+
+.controls{
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+  justify-content:flex-end;
+}
+
+.control{
+  padding:10px 10px 8px;
+  background: var(--panel);
+  border: 1px solid rgba(255,255,255,.10);
+  border-radius:14px;
+  min-width: 180px;
+}
+.control__label{font-size:12px; color:var(--muted); margin-bottom:6px}
+
+.segmented{display:flex; gap:6px; background: rgba(0,0,0,.25); padding:4px; border-radius:12px; border:1px solid rgba(255,255,255,.10)}
+.segmented__btn{
+  flex:1;
+  border:1px solid transparent;
+  background: transparent;
+  color: var(--text);
+  padding:8px 10px;
+  border-radius:10px;
+  cursor:pointer;
+  font-weight:650;
+}
+.segmented__btn:hover{background: rgba(255,255,255,.06)}
+.segmented__btn.is-active{
+  background: rgba(255,255,255,.10);
+  border-color: rgba(255,255,255,.18);
+  box-shadow: 0 0 0 2px rgba(0,0,0,.20) inset;
+}
+
+.palette{display:flex; gap:8px; flex-wrap:wrap}
+.swatch{
+  width:22px;height:22px;
+  border-radius:999px;
+  border:1px solid rgba(255,255,255,.22);
+  cursor:pointer;
+  background: var(--c, #fff);
+  box-shadow: 0 0 0 2px rgba(0,0,0,.30) inset;
+}
+.swatch[data-color]{background: var(--c)}
+.swatch.is-active{outline:2px solid rgba(61,220,151,.9); outline-offset:2px}
+
+.colorRow{display:flex; align-items:center; gap:8px; margin-top:8px}
+.colorPicker{
+  width:38px; height:28px;
+  padding:0;
+  border-radius:10px;
+  background: transparent;
+  border:1px solid rgba(255,255,255,.18);
+}
+.hint{font-size:12px; color:var(--muted)}
+
+.sliderRow{display:flex; align-items:center; gap:10px}
+input[type="range"]{width: 140px}
+output{
+  min-width: 28px;
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
+}
+.sliderBlock{display:flex; flex-direction:column; gap:8px}
+.sliderRow__label{
+  width: 36px;
+  font-size: 12px;
+  color: var(--muted);
+  user-select: none;
+}
+
+.btnRow{display:flex; gap:8px}
+.btnRow--mt{margin-top:8px; flex-wrap:wrap}
+.btn{
+  border-radius:12px;
+  padding:9px 12px;
+  cursor:pointer;
+  border:1px solid rgba(255,255,255,.14);
+  background: rgba(255,255,255,.07);
+  color: var(--text);
+  font-weight:700;
+}
+.btn:hover{background: rgba(255,255,255,.10)}
+.btn--ghost{background: transparent}
+.btn--primary{
+  background: linear-gradient(180deg, rgba(61,220,151,.95), rgba(61,220,151,.75));
+  border-color: rgba(61,220,151,.70);
+  color: rgba(0,0,0,.86);
+}
+.btn--primary:hover{filter: brightness(1.03)}
+
+.fileInput{display:none}
+.fileBtn{display:inline-flex; align-items:center; justify-content:center}
+
+.stage{
+  flex:1;
+  padding:14px 16px 18px;
+  display:flex;
+  align-items:stretch;
+  justify-content:center;
+  padding-bottom: calc(18px + env(safe-area-inset-bottom, 0px));
+}
+
+.boardFrame{
+  width: min(1200px, calc(100vw - 32px));
+  height: min(720px, calc(100dvh - 170px));
+  border-radius: 18px;
+  border: 1px solid rgba(255,255,255,.12);
+  background:
+    radial-gradient(900px 600px at 50% 40%, rgba(255,255,255,.07), transparent 60%),
+    linear-gradient(180deg, rgba(12,22,18,.92), rgba(8,14,12,.94)),
+    repeating-linear-gradient(90deg, rgba(255,255,255,.02) 0 2px, transparent 2px 6px);
+  box-shadow:
+    0 20px 60px rgba(0,0,0,.55),
+    0 0 0 8px rgba(255,255,255,.03);
+  position: relative;
+  overflow: hidden;
+}
+
+.board{
+  width: 100%;
+  height: 100%;
+  display:block;
+  touch-action: none;
+}
+
+.cursorPreview{
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 40px;
+  height: 40px;
+  border-radius: 999px;
+  border: 2px solid rgba(255,255,255,.65);
+  box-shadow:
+    0 0 0 2px rgba(0,0,0,.35),
+    0 8px 18px rgba(0,0,0,.35);
+  background: radial-gradient(circle at 35% 35%, rgba(255,255,255,.10), rgba(255,255,255,.02));
+  transform: translate(-100px, -100px);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity .12s ease;
+  mix-blend-mode: screen;
+}
+
+.cursorPreview.is-visible{opacity: 1}
+
+.stageHint{
+  position:absolute;
+  left:12px;
+  bottom:10px;
+  padding:6px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  color: rgba(255,255,255,.74);
+  background: rgba(0,0,0,.30);
+  border: 1px solid rgba(255,255,255,.12);
+  backdrop-filter: blur(8px);
+  pointer-events:none;
+  transition: opacity .2s ease;
+}
+
+@media (max-width: 860px){
+  .topbar{position: static}
+  .control{min-width: 160px}
+  input[type="range"]{width: 120px}
+  .boardFrame{height: min(680px, calc(100dvh - 360px))}
+}
+
+@media (max-width: 520px){
+  .topbar{padding: 12px 12px 8px}
+  .controls{gap:8px; justify-content:flex-start}
+  .control{min-width: 0; flex: 1 1 160px}
+  input[type="range"]{width: 100%}
+  .sliderRow{gap:8px}
+  .sliderRow__label{width: 34px}
+  .boardFrame{width: calc(100vw - 24px)}
+}
